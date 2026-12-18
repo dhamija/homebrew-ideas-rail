@@ -8,8 +8,8 @@
 # A cask, not a formula: a formula with no bottle goes through Homebrew's build step (and its build-tools check),
 # which failed on two Macs for 0.1.0; a cask only downloads the files and links the command. Nothing is compiled.
 cask "ideas-rail" do
-  version "0.1.5"
-  sha256 "b315a51da8788fecb31ee96a3f25539c75dbd25b33ff4c34e9e7d63839dcbb2b"
+  version "0.1.6"
+  sha256 "b7fe1e523b1c6c80c1b0caa9d7c29c01c7bcc8eaaca4971bb11902c848421aa7"
 
   # The release tarball is public; the code repository is private.
   url "https://github.com/dhamija/ideas-rail-releases/releases/download/v#{version}/ideas-rail-#{version}.tar.gz"
