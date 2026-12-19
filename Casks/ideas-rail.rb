@@ -2,30 +2,38 @@
 # npm run release (scripts/release.mjs) rewrites version and sha256 and copies this file there.
 #   brew tap dhamija/ideas-rail
 #   brew trust --tap dhamija/ideas-rail      # Homebrew 6 and later load a third-party tap only once trusted
-#   brew install ideas-rail
-#   ideas-rail                               # the first run finishes the setup, about a minute
-# Update: brew update && brew upgrade ideas-rail (or: ideas-rail update); the next launch takes the new version.
-# A cask, not a formula: a formula with no bottle goes through Homebrew's build step (and its build-tools check),
-# which failed on two Macs for 0.1.0; a cask only downloads the files and links the command. Nothing is compiled.
+#   brew install ideas-rail                  # then open Ideas Rail from Spotlight, the Dock or Launchpad
+# Update: brew update && brew upgrade ideas-rail (or: ideas-rail update, which also quits and reopens the app).
+# The app, "Ideas Rail.app", goes in /Applications (#68, scripts/app.mjs); the `ideas-rail` command is linked from
+# inside it. Releases up to 0.1.8 set Electron up on the first run instead; the app removes what they left
+# (src/main/retire.ts).
 cask "ideas-rail" do
-  version "0.1.8"
-  sha256 "96f2cf5a2b376bbfb91aa5c65db27eaeb15565adf04c248e7efec63e77641172"
+  version "0.1.9"
+  sha256 "b9a487ad6e9a4f94ddd09351e0a0d948fea78edabef9e084ca3c6140477a5e95"
 
-  # The release tarball is public; the code repository is private.
-  url "https://github.com/dhamija/ideas-rail-releases/releases/download/v#{version}/ideas-rail-#{version}.tar.gz"
+  # The release is public; the code repository is private.
+  url "https://github.com/dhamija/ideas-rail-releases/releases/download/v#{version}/ideas-rail-#{version}-arm64.zip"
   name "Ideas Rail"
   desc "Control room for Claude Code and Codex"
   homepage "https://github.com/dhamija/ideas-rail-releases"
 
-  depends_on formula: "node"
+  depends_on arch: :arm64
 
-  # Electron and node-pty are installed by the first run, in ~/.ideas-rail/app, with Homebrew's Node.
-  binary "bin/ideas-rail"
+  app "Ideas Rail.app"
+  binary "#{appdir}/Ideas Rail.app/Contents/Resources/app/bin/ideas-rail"
+
+  # A release not yet signed with Developer ID and notarized would be refused by Gatekeeper; on a notarized one this
+  # changes nothing.
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Ideas Rail.app"]
+  end
+
+  zap trash: [
+    "~/.ideas-rail/app",
+    "~/Applications/Ideas Rail.app",
+  ]
 
   caveats <<~EOS
-    Run `ideas-rail` once to finish (about a minute): it sets up ~/.ideas-rail/app, downloads Electron there and
-    adds Ideas Rail to ~/Applications, so Spotlight finds it.
     Ideas Rail shows the Claude Code and Codex sessions on this Mac: install and log in to them first.
-    Later: `brew update && brew upgrade ideas-rail`, or `ideas-rail update`.
   EOS
 end
