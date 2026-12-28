@@ -8,8 +8,8 @@
 # inside it. Releases up to 0.1.8 set Electron up on the first run instead; the app removes what they left
 # (src/main/retire.ts).
 cask "ideas-rail" do
-  version "0.1.98"
-  sha256 "5f7673f12bb3399bbf9957bd38ca5dff662b25ba68fd336d382affa666cd6089"
+  version "0.1.99"
+  sha256 "bfdbe791257717e6e1c0376af7c1eed8c274f434864f890b220d4224ebfde36f"
 
   # The release is public; the code repository is private.
   url "https://github.com/dhamija/ideas-rail-releases/releases/download/v#{version}/ideas-rail-#{version}-arm64.zip"
